@@ -89,3 +89,11 @@ export const statsApi = {
   revenue: () => request<any[]>('/stats/revenue'),
   recentOrders: () => request<any[]>('/stats/recent-orders'),
 };
+
+// Favorites
+export const favoriteApi = {
+  list: () => request<any[]>('/favorites'),
+  add: (equipmentId: number) => request<{ success: boolean }>(`/favorites/${equipmentId}`, { method: 'POST' }),
+  remove: (equipmentId: number) => request<{ success: boolean }>(`/favorites/${equipmentId}`, { method: 'DELETE' }),
+  check: (equipmentId: number) => request<{ favorited: boolean }>(`/favorites/check/${equipmentId}`),
+};

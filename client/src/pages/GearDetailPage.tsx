@@ -1,6 +1,6 @@
 import { useState, useEffect, FormEvent } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { equipApi, orderApi } from '../api';
+import { equipApi, orderApi, favoriteApi } from '../api';
 import { Equipment, CATEGORY_LABELS, CATEGORY_ICONS } from '../types';
 import { useAuth } from '../components/AuthContext';
 
@@ -15,12 +15,35 @@ export default function GearDetailPage() {
   const [orderLoading, setOrderLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
+  const [favorited, setFavorited] = useState(false);
+  const [favLoading, setFavLoading] = useState(false);
 
   useEffect(() => {
     if (id) {
       equipApi.get(Number(id)).then(setItem).catch(() => navigate('/')).finally(() => setLoading(false));
+      if (user) {
+        favoriteApi.check(Number(id)).then(res => setFavorited(res.favorited)).catch(() => {});
+      }
     }
-  }, [id, navigate]);
+  }, [id, navigate, user]);
+
+  const toggleFavorite = async () => {
+    if (!item || favLoading) return;
+    setFavLoading(true);
+    try {
+      if (favorited) {
+        await favoriteApi.remove(item.id);
+        setFavorited(false);
+      } else {
+        await favoriteApi.add(item.id);
+        setFavorited(true);
+      }
+    } catch (err: any) {
+      alert(err.message);
+    } finally {
+      setFavLoading(false);
+    }
+  };
 
   const calcDays = () => {
     if (!startDate || !endDate) return 0;
@@ -80,7 +103,19 @@ export default function GearDetailPage() {
         </div>
         <div>
           <h1 style={{ fontSize: 24, fontWeight: 700, marginBottom: 8 }}>{item.name}</h1>
-          <p style={{ color: '#999', marginBottom: 16 }}>{item.brand} · {CATEGORY_LABELS[item.category]}</p>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
+            <p style={{ color: '#999', margin: 0 }}>{item.brand} · {CATEGORY_LABELS[item.category]}</p>
+            {user?.role === 'user' && (
+              <button
+                className={`btn btn-sm fav-btn ${favorited ? 'fav-active' : ''}`}
+                onClick={toggleFavorite}
+                disabled={favLoading}
+                title={favorited ? '取消收藏' : '收藏'}
+              >
+                {favorited ? '❤️' : '🤍'} {favorited ? '已收藏' : '收藏'}
+              </button>
+            )}
+          </div>
           <div style={{ marginBottom: 20 }}>
             <span className="price-big">¥{item.daily_rate}<small>/天</small></span>
           </div>

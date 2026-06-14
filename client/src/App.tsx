@@ -9,6 +9,7 @@ import AdminEquipmentsPage from './pages/AdminEquipmentsPage';
 import AdminOrdersPage from './pages/AdminOrdersPage';
 import AdminStatsPage from './pages/AdminStatsPage';
 import MyOrdersPage from './pages/MyOrdersPage';
+import MyFavoritesPage from './pages/MyFavoritesPage';
 import ProfilePage from './pages/ProfilePage';
 import { ReactNode } from 'react';
 
@@ -30,6 +31,7 @@ function AppLayout() {
         <Route path="/" element={<ProtectedRoute><GearListPage /></ProtectedRoute>} />
         <Route path="/gear/:id" element={<ProtectedRoute><GearDetailPage /></ProtectedRoute>} />
         <Route path="/my-orders" element={<ProtectedRoute role="user"><MyOrdersPage /></ProtectedRoute>} />
+        <Route path="/my-favorites" element={<ProtectedRoute role="user"><MyFavoritesPage /></ProtectedRoute>} />
         <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
         <Route path="/admin/equipments" element={<ProtectedRoute role="admin"><AdminEquipmentsPage /></ProtectedRoute>} />
         <Route path="/admin/equipments/new" element={<ProtectedRoute role="admin"><GearFormPage /></ProtectedRoute>} />

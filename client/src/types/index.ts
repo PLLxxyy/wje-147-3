@@ -85,6 +85,21 @@ export interface Order {
   username?: string;
 }
 
+export interface Favorite {
+  id: number;
+  user_id: number;
+  equipment_id: number;
+  created_at: string;
+  name: string;
+  category: EquipmentCategory;
+  brand: string;
+  daily_rate: number;
+  deposit: number;
+  stock: number;
+  image_url: string;
+  description: string;
+}
+
 export interface StatsOverview {
   totalEquipment: number;
   totalStock: number;

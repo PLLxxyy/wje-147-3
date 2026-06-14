@@ -24,6 +24,7 @@ export default function Navbar() {
         {user.role === 'user' && (
           <>
             <Link to="/my-orders" className={isActive('/my-orders')}>我的租赁</Link>
+            <Link to="/my-favorites" className={isActive('/my-favorites')}>我的收藏</Link>
           </>
         )}
         <Link to="/profile" className={isActive('/profile')}>个人中心</Link>
